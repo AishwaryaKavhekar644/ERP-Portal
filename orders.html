@@ -113,14 +113,6 @@
       box-shadow: 0 15px 30px -10px rgba(79, 142, 247, 0.4);
     }
 
-    .ai-float {
-      animation: float 3.2s ease-in-out infinite;
-    }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
     .branch-btn {
       transition: all 0.3s ease;
     }
@@ -204,10 +196,9 @@
   <!-- Main Content -->
   <main class="flex-1 overflow-y-auto p-6 space-y-6">
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-      <!-- Order Configuration -->
-      <div class="lg:col-span-8 card p-6 fu d1">
+    <!-- Centered Order Configuration Card - Same size as before -->
+    <div class="flex justify-center">
+      <div class="w-full max-w-3xl card p-6 fu d1">
         <div class="flex items-center justify-between mb-6">
           <h2 class="font-syne font-semibold text-lg flex items-center gap-2">
             <span>📦</span> Order Configuration
@@ -270,56 +261,6 @@
           Initialize Fulfillment Workflow
         </button>
       </div>
-
-      <!-- Right Sidebar Metrics -->
-      <div class="lg:col-span-4 space-y-6">
-        <div class="card p-6 fu d2">
-          <h3 class="font-syne font-semibold mb-5">REAL-TIME METRICS</h3>
-          <div class="grid grid-cols-2 gap-4">
-            <div class="bg-[#1a2540] p-5 rounded-2xl text-center">
-              <div class="text-xs text-slate-400">ACTIVE FULFILMENT</div>
-              <div class="text-4xl font-syne font-bold text-white mt-3">12</div>
-            </div>
-            <div class="bg-[#1a2540] p-5 rounded-2xl text-center">
-              <div class="text-xs text-slate-400">PENDING SYNC</div>
-              <div class="text-4xl font-syne font-bold text-amber-400 mt-3">4</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="card p-6 fu d3">
-          <h3 class="font-syne font-semibold mb-5">NETWORK INTEGRITY</h3>
-          <div class="space-y-7">
-            <div>
-              <div class="flex justify-between text-xs mb-2">
-                <span class="text-emerald-400">Branch A - Active</span>
-                <span>98% Efficient</span>
-              </div>
-              <div class="h-2 bg-white/10 rounded-full overflow-hidden">
-                <div class="h-full bg-emerald-400 rounded-full w-[98%]"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-2">
-                <span class="text-blue-400">Branch B - Syncing</span>
-                <span>Fulfilling Transfers</span>
-              </div>
-              <div class="h-2 bg-white/10 rounded-full overflow-hidden">
-                <div class="h-full bg-blue-400 rounded-full w-[72%]"></div>
-              </div>
-            </div>
-            <div>
-              <div class="flex justify-between text-xs mb-2">
-                <span class="text-orange-400">Branch C - Low Stock</span>
-                <span>Action Required</span>
-              </div>
-              <div class="h-2 bg-white/10 rounded-full overflow-hidden">
-                <div class="h-full bg-orange-400 rounded-full w-[38%]"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- Recent Transaction Ledger -->
@@ -345,13 +286,6 @@
     </div>
   </main>
 </div>
-
-<!-- Floating AI Button -->
-<button onclick="toggleAI()" 
-        class="fixed bottom-8 right-8 w-14 h-14 rounded-2xl flex items-center justify-center text-white ai-float shadow-2xl"
-        style="background: linear-gradient(135deg, #4f8ef7, #6366f1); box-shadow: 0 15px 35px rgba(79,142,247,0.5);">
-  🤖
-</button>
 
 <script>
 // Sample Data
@@ -410,10 +344,6 @@ function viewTransaction(id) {
 
 function filterTable() {
   console.log("Searching orders...");
-}
-
-function toggleAI() {
-  alert("🤖 AI Assistant is ready.\nYou can ask about order status or logistics.");
 }
 
 function createNewOrder() {

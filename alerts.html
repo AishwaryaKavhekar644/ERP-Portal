@@ -260,46 +260,8 @@
         </div>
       </div>
 
-      <!-- Resolved Alert -->
-      <div class="alert-card card p-6 fu d4 opacity-75" style="border-left: 4px solid #4ade80;">
-        <div class="flex items-start justify-between">
-          <div class="flex gap-4">
-            <div class="text-2xl">✅</div>
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-500/20 text-emerald-400">RESOLVED</span>
-                <span class="text-xs text-slate-400">Yesterday</span>
-              </div>
-              <p class="font-semibold mt-2">Calibration: Warehouse 4 HVAC system checked</p>
-              <p class="text-slate-400 text-sm mt-1">Temperature spike alert has been cleared after technician visit.</p>
-            </div>
-          </div>
-          <div class="text-xs text-slate-400 text-right">
-            Closed by User: Admin_01
-          </div>
-        </div>
-      </div>
     </div>
 
-    <!-- Bottom Stats -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="card p-6 fu d1">
-        <div class="text-xs font-semibold tracking-widest text-slate-400">CRITICAL RESPONSE TIME</div>
-        <div class="text-5xl font-syne font-bold text-white mt-3">14 min</div>
-        <div class="text-emerald-400 text-sm mt-2">↑ +2m from yesterday</div>
-      </div>
-      <div class="card p-6 fu d2">
-        <div class="text-xs font-semibold tracking-widest text-slate-400">AI RECOMMENDATIONS</div>
-        <div class="text-5xl font-syne font-bold text-white mt-3">08</div>
-        <div class="text-cyan-400 text-sm mt-2">active</div>
-        <button onclick="optimizeNow()" class="mt-4 text-xs px-5 py-2 rounded-2xl border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/10">Optimize Now</button>
-      </div>
-      <div class="card p-6 fu d3">
-        <div class="text-xs font-semibold tracking-widest text-slate-400">RESOLVED (24H)</div>
-        <div class="text-5xl font-syne font-bold text-white mt-3">124</div>
-        <div class="text-emerald-400 text-sm mt-2">High Efficiency</div>
-      </div>
-    </div>
   </main>
 </div>
 
@@ -333,10 +295,6 @@ function investigateAlert() {
 
 function initiateTransfer() {
   alert("🔄 Transfer initiated: LED panels from Branch B → Branch A.");
-}
-
-function optimizeNow() {
-  alert("🤖 AI Optimization recommendations generated.");
 }
 
 function filterAlerts(type) {

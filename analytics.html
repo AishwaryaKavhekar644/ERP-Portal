@@ -247,23 +247,6 @@
       </div>
     </div>
 
-    <!-- Stock Level Forecasting -->
-    <div class="card p-6 fu">
-      <div class="flex justify-between mb-6">
-        <div>
-          <h3 class="font-syne font-semibold">Stock Level Forecasting</h3>
-          <p class="text-xs text-slate-400">Projected inventory capacity vs incoming demand cycles</p>
-        </div>
-      </div>
-      <div class="h-80">
-        <canvas id="forecastChart"></canvas>
-      </div>
-      <div class="mt-6 bg-[#1a2540] p-4 rounded-2xl text-sm flex items-center gap-3">
-        <span class="text-cyan-400">💡</span>
-        <span>Forecasting engine suggests increasing storage capacity by 15% for the upcoming holiday peak.</span>
-        <button onclick="viewPlan()" class="ml-auto text-xs px-5 py-2 rounded-2xl border border-cyan-400/30 text-cyan-400 hover:bg-cyan-400/10">View Mitigation Plan</button>
-      </div>
-    </div>
   </main>
 </div>
 
@@ -334,50 +317,9 @@ function createDoughnutChart() {
   });
 }
 
-// Forecasting Line
-function createForecastChart() {
-  const ctx = document.getElementById('forecastChart');
-  forecastChartInstance = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: ['WK1', 'WK2', 'WK3', 'CURRENT', 'FORECAST WK5', 'FORECAST WK6', 'FORECAST WK7'],
-      datasets: [
-        {
-          label: 'Actual Levels',
-          data: [620, 580, 610, 720, null, null, null],
-          borderColor: '#4f8ef7',
-          borderWidth: 3,
-          tension: 0.3
-        },
-        {
-          label: 'Predictive Forecast',
-          data: [null, null, null, 720, 850, 920, 1080],
-          borderColor: '#a78bfa',
-          borderDash: [6, 4],
-          borderWidth: 3,
-          tension: 0.4
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { 
-        legend: { position: 'top', labels: { color: '#94a3b8', usePointStyle: true } }
-      },
-      scales: {
-        y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b' } },
-        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b' } }
-      },
-      animation: { duration: 2200, easing: 'easeOutQuart' }
-    }
-  });
-}
-
 // Fake actions
 function downloadReport() { alert("📥 Downloading Analytics Report..."); }
 function generateInsights() { alert("🤖 Generating AI Insights..."); }
-function viewPlan() { alert("📋 Mitigation Plan opened."); }
 function createOrder() { alert("🛒 Create Order opened."); }
 function toggleAI() { alert("🤖 AI Assistant ready for analytics questions."); }
 
@@ -385,7 +327,6 @@ function toggleAI() { alert("🤖 AI Assistant ready for analytics questions.");
 document.addEventListener('DOMContentLoaded', () => {
   createSalesChart();
   createDoughnutChart();
-  createForecastChart();
   console.log('%c✅ Analytics & Trends Page Loaded with Animated Charts!', 'color:#4f8ef7; font-weight:600');
 });
 </script>
